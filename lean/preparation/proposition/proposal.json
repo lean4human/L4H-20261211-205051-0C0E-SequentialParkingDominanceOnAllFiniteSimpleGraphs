@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the sequential occupancy first-order stochastically dominate the static occupancy on every finite simple graph?",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    ∀ k : Nat, discreteParkingSequentialCdf G k Finset.univ ≤ discreteParkingStaticCdf G k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $G$, start the sequential model with all vertices available. At each step, choose an available vertex uniformly at random, mark it as occupied, and remove it and its neighbors from the available set. Continue until no vertices are available.",
+      "id": "sequential-selection",
+      "lean_fragment": "def discreteParkingRemaining {V : Type} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (available : Finset V) (v : V) : Finset V :=\n  available.filter (fun w => !(decide (v = w) || decide (G.Adj v w)))\n\ndef discreteParkingSequentialCdf {V : Type} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Nat → Finset V → ℚ\n  | 0, available => if available = ∅ then 1 else 0\n  | k + 1, available =>\n      if available = ∅ then 1\n      else\n        (∑ v ∈ available, discreteParkingSequentialCdf G k\n          (discreteParkingRemaining G available v)) / (available.card : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the static model, choose an inclusion-maximal independent set of $G$ uniformly at random and occupy its vertices.",
+      "id": "uniform-jammed-configurations",
+      "lean_fragment": "noncomputable def discreteParkingJammedSets {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Finset (Finset V) := by\n  classical\n  exact (Finset.univ : Finset V).powerset.filter\n    (fun s => Maximal G.IsIndepSet (s : Set V))\n\nnoncomputable def discreteParkingStaticCdf {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : Nat) : ℚ :=\n  let jammed := discreteParkingJammedSets G\n  ((jammed.filter (fun s => s.card ≤ k)).card : ℚ) / (jammed.card : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is finite and simple and may be disconnected. On the empty graph, both models give occupancy zero.",
+      "id": "empty-and-disconnected",
+      "lean_fragment": "def discreteParkingSequentialCdf {V : Type} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Nat → Finset V → ℚ\n  | 0, available => if available = ∅ then 1 else 0\n  | k + 1, available =>\n      if available = ∅ then 1\n      else\n        (∑ v ∈ available, discreteParkingSequentialCdf G k\n          (discreteParkingRemaining G available v)) / (available.card : ℚ)\n\nnoncomputable def discreteParkingJammedSets {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Finset (Finset V) := by\n  classical\n  exact (Finset.univ : Finset V).powerset.filter\n    (fun s => Maximal G.IsIndepSet (s : Set V))\n\nnoncomputable def discreteParkingStaticCdf {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : Nat) : ℚ :=\n  let jammed := discreteParkingJammedSets G\n  ((jammed.filter (fun s => s.card ≤ k)).card : ℚ) / (jammed.card : ℚ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    ∀ k : Nat, discreteParkingSequentialCdf G k Finset.univ ≤ discreteParkingStaticCdf G k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every finite simple graph $G$ and every integer $k \\ge 0$, does the following inequality hold?\n\n$$\n\\Pr\\!\\left(N_G^{\\mathrm{seq}}\\le k\\right)\n\\le\n\\Pr\\!\\left(N_G^{\\mathrm{stat}}\\le k\\right)\n$$",
+      "id": "weak-lower-tail-order",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    ∀ k : Nat, discreteParkingSequentialCdf G k Finset.univ ≤ discreteParkingStaticCdf G k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-aa3ebac330db9b660a818d9caa8c52005d9357c4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses this question through the exact lower-tail distributions of the two occupancy counts. It includes disconnected graphs and compares the distributions at every nonnegative integer threshold.",
+      "credit": "Robinson Higuita-Diaz, Lykos López and Alejandro Roldán-Correa posed the question in their twenty twenty-six preprint and answered it in the negative with explicit graphs in the first two subsections of Section Five.",
+      "motivation": "The authors compare two ways to obtain a jammed configuration. The sequential model dominates on paths, so they ask whether the same stochastic order holds on every finite simple graph.",
+      "statement": "For a finite simple graph $G$, start the sequential model with all vertices available. At each step, choose an available vertex uniformly at random, mark it as occupied, and remove it and its neighbors from the available set. Continue until no vertices are available. In the static model, choose an inclusion-maximal independent set of $G$ uniformly at random and occupy its vertices. Write $N_G^{\\mathrm{seq}}$ and $N_G^{\\mathrm{stat}}$ for the respective final numbers of occupied vertices.\n\nDoes the sequential occupancy first-order stochastically dominate the static occupancy on every finite simple graph? Equivalently, for every finite simple graph $G$ and every integer $k \\ge 0$, does the following inequality hold?\n\n$$\n\\Pr\\!\\left(N_G^{\\mathrm{seq}}\\le k\\right)\n\\le\n\\Pr\\!\\left(N_G^{\\mathrm{stat}}\\le k\\right)\n$$",
+      "title": "Sequential parking dominance on all finite simple graphs"
+    },
+    "zh": {
+      "contribution": "Lean 用精确的下尾分布表达两种模型最终占据数的比较，对每个有限简单图和每个非负整数阈值作全称量化，覆盖不连通图。",
+      "credit": "Robinson Higuita-Diaz、Lykos López 和 Alejandro Roldán-Correa 在二〇二六年的预印本中提出此问，并在第五节前两个小节给出明确反例。",
+      "motivation": "作者比较两种得到堵塞构型的方式。顺序模型的占据数在路径图上随机占优，由此引出这种随机序能否推广至所有有限简单图的问题。",
+      "statement": "给定有限简单图 $G$。在顺序模型中，起初所有顶点均可用。每一步从可用顶点中均匀随机选取一个顶点，将其标为已占据，并从可用集合中移除该顶点及其所有邻点。重复这一过程，直到没有可用顶点。在静态模型中，从 $G$ 的所有按包含关系极大的独立集中均匀随机选取一个，并占据其中的顶点。用 $N_G^{\\mathrm{seq}}$ 和 $N_G^{\\mathrm{stat}}$ 分别表示这两个模型的最终占据顶点数。\n\n对每个有限简单图，顺序占据数是否一阶随机占优于静态占据数？等价地，对每个有限简单图 $G$ 和每个满足 $k \\ge 0$ 的整数 $k$，下列不等式是否成立？\n\n$$\n\\Pr\\!\\left(N_G^{\\mathrm{seq}}\\le k\\right)\n\\le\n\\Pr\\!\\left(N_G^{\\mathrm{stat}}\\le k\\right)\n$$",
+      "title": "所有有限简单图上的顺序停车随机占优问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-205051-0C0E-SequentialParkingDominanceOnAllFiniteSimpleGraphs",
+  "review_scope": {
+    "boundary_cases": "A graph may be disconnected. On the empty graph the process takes zero steps and the empty set is the only jammed configuration. The two cumulative probabilities are one at every allowed cutoff.",
+    "correspondence": {
+      "conclusion": "For each graph and cutoff the sequential lower-tail probability is at most the static one, with equality permitted.",
+      "correspondence": "Conditioning on the first available vertex gives the recursive sequential probability. Counting jammed sets below the cutoff gives the static probability. The rational inequality in the target compares these quantities.",
+      "definitions": "The sequential experiment samples each available vertex with equal probability and removes its closed neighborhood. The static experiment samples uniformly from all inclusion-maximal independent sets.",
+      "hypotheses": "The graph is finite and simple, with no maximum-degree or connectivity restriction. Each cutoff is a nonnegative integer.",
+      "reviewer": "site-review-Kj0tXKoMaxRFvxD4vEykW4TbrCGSYNwvAbwaQ3Irsbs",
+      "scope": "The positive proposition answers the first guiding question when proved or disproved. The paper refutes it in Section Five. Universal comparability, inheritance on disconnected graphs and the degree-three conjecture have their own statements.",
+      "source_statement": "The first guiding question in Section Two, subsection Two, on printed page four asks whether sequential occupancy dominates static occupancy on every graph in the finite simple graph setting established on printed page three."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite sets, simple graphs, independent sets, maximality and rational arithmetic. The paper’s first-choice rule and uniform sampling justify the two definitions.",
+    "domains": "The finite vertex type and simple graph type implement the graph domain. Finite sets enumerate vertices and jammed configurations, natural numbers index cutoffs, and rational numbers express the finite probabilities.",
+    "nonvacuity": "All finite simple graphs admit the instance arguments, and their finite independent-set families contain at least one maximal element. The six-vertex graph in the paper gives a strict violation at cutoff two.",
+    "preparer": "site-publication-aa3ebac330db9b660a818d9caa8c52005d9357c4",
+    "reviewer": "site-review-Kj0tXKoMaxRFvxD4vEykW4TbrCGSYNwvAbwaQ3Irsbs",
+    "source_sha256": "cf66044907159b3cfa2bdf137ea84786f989bf1044656a92257e16145ff71fd5",
+    "target_digest": "36bc5aa6b8f9cc21f23bb6e4c198da871e5cc2ad7650ef186cf58df3a9876068"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Robinson Higuita-Diaz",
+      "Lykos López",
+      "Alejandro Roldán-Correa"
+    ],
+    "locator": "First guiding question in Section Two, subsection Two, page four. See Section Two, subsection One, for the models and Definition Two dot One for stochastic dominance.",
+    "path": "README.md",
+    "prior_credit": "Robinson Higuita-Diaz, Lykos López and Alejandro Roldán-Correa posed the question and answered it in the negative with explicit counterexamples in the first two subsections of Section Five of the same preprint.",
+    "revision": "aa3ebac330db9b660a818d9caa8c52005d9357c4",
+    "sha256": "cf66044907159b3cfa2bdf137ea84786f989bf1044656a92257e16145ff71fd5"
+  },
+  "source_digest": "cf66044907159b3cfa2bdf137ea84786f989bf1044656a92257e16145ff71fd5",
+  "sources": {
+    "README.md": {
+      "sha256": "cf66044907159b3cfa2bdf137ea84786f989bf1044656a92257e16145ff71fd5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef discreteParkingRemaining {V : Type} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (available : Finset V) (v : V) : Finset V :=\n  available.filter (fun w => !(decide (v = w) || decide (G.Adj v w)))\n\ndef discreteParkingSequentialCdf {V : Type} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Nat → Finset V → ℚ\n  | 0, available => if available = ∅ then 1 else 0\n  | k + 1, available =>\n      if available = ∅ then 1\n      else\n        (∑ v ∈ available, discreteParkingSequentialCdf G k\n          (discreteParkingRemaining G available v)) / (available.card : ℚ)\n\nnoncomputable def discreteParkingJammedSets {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Finset (Finset V) := by\n  classical\n  exact (Finset.univ : Finset V).powerset.filter\n    (fun s => Maximal G.IsIndepSet (s : Set V))\n\nnoncomputable def discreteParkingStaticCdf {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : Nat) : ℚ :=\n  let jammed := discreteParkingJammedSets G\n  ((jammed.filter (fun s => s.card ≤ k)).card : ℚ) / (jammed.card : ℚ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],\n    ∀ k : Nat, discreteParkingSequentialCdf G k Finset.univ ≤ discreteParkingStaticCdf G k\n",
+    "state": "preparing",
+    "target_digest": "36bc5aa6b8f9cc21f23bb6e4c198da871e5cc2ad7650ef186cf58df3a9876068"
+  },
+  "target_id": "proposition"
+}
