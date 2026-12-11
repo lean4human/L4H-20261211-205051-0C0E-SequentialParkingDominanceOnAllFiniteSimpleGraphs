@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-205051-0C0E-SequentialParkingDominanceOnAllFiniteSimpleGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$, start the sequential model with all vertices available. At each step, choose an available vertex uniformly at random, mark it as occupied, and remove it and its neighbors from the available set. Continue until no vertices are available. In the static model, choose an inclusion-maximal independent set of $G$ uniformly at random and occupy its vertices. Write $N_G^{\\mathrm{seq}}$ and $N_G^{\\mathrm{stat}}$ for the respective final numbers of occupied vertices.\n\nDoes the sequential occupancy first-order stochastically dominate the static occupancy on every finite simple graph? Equivalently, for every finite simple graph $G$ and every integer $k \\ge 0$, does the following inequality hold?\n\n$$\n\\Pr\\!\\left(N_G^{\\mathrm{seq}}\\le k\\right)\n\\le\n\\Pr\\!\\left(N_G^{\\mathrm{stat}}\\le k\\right)\n$$",
+          "title": "Sequential parking dominance on all finite simple graphs",
+          "value": "The question asks whether the dominance established on paths extends to all finite simple graphs. The counterexamples show that graph structure can reverse the stochastic order."
+        },
+        "zh": {
+          "statement": "给定有限简单图 $G$。在顺序模型中，起初所有顶点均可用。每一步从可用顶点中均匀随机选取一个顶点，将其标为已占据，并从可用集合中移除该顶点及其所有邻点。重复这一过程，直到没有可用顶点。在静态模型中，从 $G$ 的所有按包含关系极大的独立集中均匀随机选取一个，并占据其中的顶点。用 $N_G^{\\mathrm{seq}}$ 和 $N_G^{\\mathrm{stat}}$ 分别表示这两个模型的最终占据顶点数。\n\n对每个有限简单图，顺序占据数是否一阶随机占优于静态占据数？等价地，对每个有限简单图 $G$ 和每个满足 $k \\ge 0$ 的整数 $k$，下列不等式是否成立？\n\n$$\n\\Pr\\!\\left(N_G^{\\mathrm{seq}}\\le k\\right)\n\\le\n\\Pr\\!\\left(N_G^{\\mathrm{stat}}\\le k\\right)\n$$",
+          "title": "所有有限简单图上的顺序停车随机占优问题",
+          "value": "这一问考察路径图上成立的随机占优关系能否推广至所有有限简单图。原文的反例表明，图的结构可以使随机占优的方向反转。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Robinson Higuita-Diaz",
+          "Lykos López",
+          "Alejandro Roldán-Correa"
+        ],
+        "locator": "First guiding question in Section Two, subsection Two, page four. See Section Two, subsection One, for the models and Definition Two dot One for stochastic dominance.",
+        "path": "README.md",
+        "prior_credit": "Robinson Higuita-Diaz, Lykos López and Alejandro Roldán-Correa posed the question and answered it in the negative with explicit counterexamples in the first two subsections of Section Five of the same preprint.",
+        "revision": "aa3ebac330db9b660a818d9caa8c52005d9357c4",
+        "sha256": "cf66044907159b3cfa2bdf137ea84786f989bf1044656a92257e16145ff71fd5"
+      },
+      "state": "preparing",
+      "target_digest": "36bc5aa6b8f9cc21f23bb6e4c198da871e5cc2ad7650ef186cf58df3a9876068"
+    }
+  }
 }
