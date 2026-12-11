@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier admits the empty graph, isolated vertices and graphs with several components. Both distributions are defined on all these graphs.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "For each graph the target requires that the sequential lower-tail probability be at most the static lower-tail probability at every threshold.",
+      "definitions": "The finite vertex type and the symmetric loopless adjacency relation express the finite simple graphs of Section Two, subsection One.",
+      "dependencies": "The graph and finite-type infrastructure comes from Mathlib. The comparison applies the two distributions defined in the frozen target.",
+      "hypotheses": "The instance arguments allow finite vertex and adjacency operations. Every finite simple graph admits these choices, and the target imposes no bound on degree or requirement of connectedness.",
+      "nonvacuity": "The quantifier admits both the six-vertex graph of Figure Three and graphs such as the one-vertex graph on which the two distributions agree.",
+      "quantifiers": "The target ranges over every finite vertex type, every simple graph on that type, and every natural threshold.",
+      "scope_and_credit": "The first guiding question on page four belongs to Higuita-Diaz, López and Roldán-Correa. Their maximum-degree-three conjecture appears separately on page eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty available set returns one at all cutoffs. A nonempty set returns zero at cutoff zero and has a positive cardinality in the averaging branch.",
+      "clause": "sequential-selection",
+      "conclusion": "The recursion gives the probability of at most the stated number of further selections. Starting from every vertex gives the sequential probability in the paper.",
+      "definitions": "The filter removes the chosen vertex and all its neighbors. The recursion averages over first choices with equal weight and decreases the occupancy budget by one.",
+      "dependencies": "The recursion uses finite-set filtering and rational sums. Conditioning on the first choice gives the same law as the paper’s sum over valid vertex orders.",
+      "hypotheses": "A choice is made only from a nonempty available set, with the initial set taken to be all vertices of the graph.",
+      "nonvacuity": "With one available vertex the process takes exactly one further step, so the values at cutoffs zero and one are zero and one respectively.",
+      "quantifiers": "The remaining-set function applies to each available vertex, and the recursive distribution covers every natural cutoff and available set.",
+      "scope_and_credit": "Section Two, subsection One, defines the process and derives its probabilities in the second and fourth equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the empty graph the empty independent set is the sole jammed configuration. At a cutoff at least the vertex count, every jammed set contributes to the numerator.",
+      "clause": "uniform-jammed-configurations",
+      "conclusion": "The static probability counts each qualifying jammed configuration once and uses the size of the entire jammed family as the denominator.",
+      "definitions": "The graph independence predicate and maximality under inclusion select exactly the jammed configurations. Dividing the qualifying count by the total gives the uniform lower tail.",
+      "dependencies": "The definition uses the finite powerset, Mathlib’s graph independence predicate, finite cardinality and rational division.",
+      "hypotheses": "The vertex set is finite, so the inclusion-maximal independent sets form a finite family. The only size restriction applies to the sets counted in the numerator.",
+      "nonvacuity": "The empty independent set extends to an inclusion-maximal independent set in every finite graph. Thus the static ratio has a positive denominator.",
+      "quantifiers": "For each graph the powerset ranges over every subset of the vertex set, and the cardinality test applies at every natural cutoff.",
+      "scope_and_credit": "Section Two, subsection One, defines the uniform static ensemble and gives its mass and lower tail in the first and third equations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequential recursion takes its empty branch immediately. The static powerset contains exactly the empty set, which is maximal independent and has size zero.",
+      "clause": "empty-and-disconnected",
+      "conclusion": "On the empty graph both lower tails equal one at every natural cutoff, and on disconnected graphs the target compares the two laws of the whole graph.",
+      "definitions": "The sequential process acts on the full available set. The static law takes its jammed configurations from the full vertex powerset.",
+      "dependencies": "The empty-state branch, powerset of the full vertex set and maximality predicate determine the empty-graph values directly.",
+      "hypotheses": "There is no hypothesis of a nonempty vertex type or a connected graph. The classical predicate in the static filter is only used for enumeration.",
+      "nonvacuity": "Every finite graph has at least one maximal independent set. On the empty graph the static denominator is one and the sequential average is bypassed.",
+      "quantifiers": "Both distributions apply to every finite simple graph, including graphs with no vertices or with multiple connected components.",
+      "scope_and_credit": "The authors treat disconnected graphs explicitly in Section Six. The zero occupancy convention on the empty graph follows from the models specified in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cutoff zero is included. At sufficiently large cutoffs both probabilities equal one. Equality is allowed by the stochastic order.",
+      "clause": "weak-lower-tail-order",
+      "conclusion": "The weak inequality places the sequential cumulative probability on the smaller side and the static cumulative probability on the larger side, as in Definition Two dot One.",
+      "definitions": "Each side is a lower-tail probability for the final count. The argument for the sequential distribution starts the process with all vertices available.",
+      "dependencies": "The target compares the two exact rational functions. The definition in the paper also expresses the same order using the complementary upper tails.",
+      "hypotheses": "The thresholds are nonnegative integers and there is no additional graph restriction beyond finiteness and simplicity.",
+      "nonvacuity": "The two sides differ on the paper’s six-vertex graph at cutoff two, where the sequential lower tail is strictly larger than the static lower tail.",
+      "quantifiers": "The graph quantifier is followed by the universal natural cutoff quantifier. Natural cutoffs cover exactly the nonnegative integer thresholds in Definition Two dot One.",
+      "scope_and_credit": "The positive comparison is the first guiding question of the three paper authors. Their counterexamples in Section Five answer that question in the negative.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a78fb56def7cf0f57464db4eb64dcc56689bc3e541f0577e5feaa2638335b956",
+  "repository": "lean4human/L4H-20261211-205051-0C0E-SequentialParkingDominanceOnAllFiniteSimpleGraphs",
+  "reviewer_operation": "site-review-Kj0tXKoMaxRFvxD4vEykW4TbrCGSYNwvAbwaQ3Irsbs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first guiding question requires one order on every finite simple graph. Its complete content comes from the finite graph and sampling definitions in Section Two, subsection One, and the comparison at every nonnegative integer in Definition Two dot One. The sequential recursion and static ratio realize the two distributions, including their common zero occupancy on the empty graph. The quantified weak lower-tail comparison preserves the positive wording of the question. The paper’s counterexamples in Section Five settle that full question in the negative. The second and third guiding questions and the separately stated degree-three conjecture each have their own mathematical claim.",
+  "source_digest": "cf66044907159b3cfa2bdf137ea84786f989bf1044656a92257e16145ff71fd5",
+  "target_id": "proposition"
+}
