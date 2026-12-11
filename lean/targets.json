@@ -24,6 +24,30 @@
           "value": "这一问考察路径图上成立的随机占优关系能否推广至所有有限简单图。原文的反例表明，图的结构可以使随机占优的方向反转。"
         }
       },
+      "review": {
+        "boundary_cases": "A graph may be disconnected. On the empty graph the process takes zero steps and the empty set is the only jammed configuration. The two cumulative probabilities are one at every allowed cutoff.",
+        "correspondence": {
+          "conclusion": "For each graph and cutoff the sequential lower-tail probability is at most the static one, with equality permitted.",
+          "correspondence": "Conditioning on the first available vertex gives the recursive sequential probability. Counting jammed sets below the cutoff gives the static probability. The rational inequality in the target compares these quantities.",
+          "definitions": "The sequential experiment samples each available vertex with equal probability and removes its closed neighborhood. The static experiment samples uniformly from all inclusion-maximal independent sets.",
+          "hypotheses": "The graph is finite and simple, with no maximum-degree or connectivity restriction. Each cutoff is a nonnegative integer.",
+          "reviewer": "site-review-Kj0tXKoMaxRFvxD4vEykW4TbrCGSYNwvAbwaQ3Irsbs",
+          "scope": "The positive proposition answers the first guiding question when proved or disproved. The paper refutes it in Section Five. Universal comparability, inheritance on disconnected graphs and the degree-three conjecture have their own statements.",
+          "source_statement": "The first guiding question in Section Two, subsection Two, on printed page four asks whether sequential occupancy dominates static occupancy on every graph in the finite simple graph setting established on printed page three."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite sets, simple graphs, independent sets, maximality and rational arithmetic. The paper’s first-choice rule and uniform sampling justify the two definitions.",
+        "domains": "The finite vertex type and simple graph type implement the graph domain. Finite sets enumerate vertices and jammed configurations, natural numbers index cutoffs, and rational numbers express the finite probabilities.",
+        "evidence": {
+          "audit_sha256": "acc2d91a5c68944552e2ac7f94163a919c0ba7e360daa2563673ad405c10e1aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a78fb56def7cf0f57464db4eb64dcc56689bc3e541f0577e5feaa2638335b956"
+        },
+        "nonvacuity": "All finite simple graphs admit the instance arguments, and their finite independent-set families contain at least one maximal element. The six-vertex graph in the paper gives a strict violation at cutoff two.",
+        "preparer": "site-publication-aa3ebac330db9b660a818d9caa8c52005d9357c4",
+        "reviewer": "site-review-Kj0tXKoMaxRFvxD4vEykW4TbrCGSYNwvAbwaQ3Irsbs",
+        "source_sha256": "cf66044907159b3cfa2bdf137ea84786f989bf1044656a92257e16145ff71fd5",
+        "target_digest": "36bc5aa6b8f9cc21f23bb6e4c198da871e5cc2ad7650ef186cf58df3a9876068"
+      },
       "source": {
         "authors": [
           "Robinson Higuita-Diaz",
@@ -36,7 +60,7 @@
         "revision": "aa3ebac330db9b660a818d9caa8c52005d9357c4",
         "sha256": "cf66044907159b3cfa2bdf137ea84786f989bf1044656a92257e16145ff71fd5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36bc5aa6b8f9cc21f23bb6e4c198da871e5cc2ad7650ef186cf58df3a9876068"
     }
   }
